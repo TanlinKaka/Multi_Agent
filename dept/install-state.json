@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "riglock_version": "0.4.0",
+  "host": "orca",
+  "target_root": "D:\\Multi-agent\\repos\\Multi_Agent",
+  "dept_dir": "D:\\Multi-agent\\repos\\Multi_Agent\\dept",
+  "manifest_path": "D:\\Multi-agent\\repos\\Multi_Agent\\dept\\manifest.json",
+  "owned_files": [
+    "D:\\Multi-agent\\repos\\Multi_Agent\\SOUL.md",
+    "D:\\Multi-agent\\repos\\Multi_Agent\\dept\\CHARTER.md",
+    "D:\\Multi-agent\\repos\\Multi_Agent\\dept\\PROJECTS.md",
+    "D:\\Multi-agent\\repos\\Multi_Agent\\dept\\VAULTS.md",
+    "D:\\Multi-agent\\repos\\Multi_Agent\\dept\\manifest.json",
+    "D:\\Multi-agent\\repos\\Multi_Agent\\dept\\skills\\compound-and-correct\\SKILL.md",
+    "D:\\Multi-agent\\repos\\Multi_Agent\\dept\\skills\\context-ablation-audit\\SKILL.md",
+    "D:\\Multi-agent\\repos\\Multi_Agent\\dept\\skills\\deep-trace\\SKILL.md",
+    "D:\\Multi-agent\\repos\\Multi_Agent\\dept\\skills\\extreme-optimization\\SKILL.md",
+    "D:\\Multi-agent\\repos\\Multi_Agent\\dept\\skills\\feature-map-builder\\SKILL.md",
+    "D:\\Multi-agent\\repos\\Multi_Agent\\dept\\skills\\interrogate\\SKILL.md",
+    "D:\\Multi-agent\\repos\\Multi_Agent\\dept\\skills\\laziness-refactor\\SKILL.md",
+    "D:\\Multi-agent\\repos\\Multi_Agent\\dept\\skills\\obsidian-vault-lookup\\SKILL.md",
+    "D:\\Multi-agent\\repos\\Multi_Agent\\dept\\skills\\project-intake\\SKILL.md"
+  ],
+  "owned_file_hashes": {
+    "D:\\Multi-agent\\repos\\Multi_Agent\\SOUL.md": "bf613e4a71d1d78446f909c690a203c53ef4583cac2ca7cf926f0d0760493992",
+    "D:\\Multi-agent\\repos\\Multi_Agent\\dept\\CHARTER.md": "69b7939341c74ce1a23974ce8667b74de4d6aba6e6d310b915762e627489bd06",
+    "D:\\Multi-agent\\repos\\Multi_Agent\\dept\\PROJECTS.md": "493ae73e51cad498879cb4d40c021944c9f4a90591bc4618d5e99aaed2903ef9",
+    "D:\\Multi-agent\\repos\\Multi_Agent\\dept\\VAULTS.md": "b1cc42dbef4c2f711ba9d824de705b5129198a401957231c8b79c014b4d4afc7",
+    "D:\\Multi-agent\\repos\\Multi_Agent\\dept\\manifest.json": "fef400ffecd8ac4708e0e5f9d1dfd439fbd52e3747a0d6f0550ab594df2d896e",
+    "D:\\Multi-agent\\repos\\Multi_Agent\\dept\\skills\\compound-and-correct\\SKILL.md": "2bf9b80976a797a3aa8684b0b1a593ef66a3c22b10d28becd8864f74b895f89c",
+    "D:\\Multi-agent\\repos\\Multi_Agent\\dept\\skills\\context-ablation-audit\\SKILL.md": "96bb71c6900b9db9337678a52b02f45ebef13c8a919e4826a889e45d0292d14b",
+    "D:\\Multi-agent\\repos\\Multi_Agent\\dept\\skills\\deep-trace\\SKILL.md": "06ccecc7af258474efc67bbbeac4d6d23da71325f8323930c61d69773bdf9491",
+    "D:\\Multi-agent\\repos\\Multi_Agent\\dept\\skills\\extreme-optimization\\SKILL.md": "42fd3dc009f0fb64ec99bb81f066ece6bfc500656fe440aac546debb15348cd7",
+    "D:\\Multi-agent\\repos\\Multi_Agent\\dept\\skills\\feature-map-builder\\SKILL.md": "423c000aec5d179dd401700e3fde95ced09df07b2b31f3a6ed69ada0862c3117",
+    "D:\\Multi-agent\\repos\\Multi_Agent\\dept\\skills\\interrogate\\SKILL.md": "9baec1fe5f79c5e3aed89a98017ffc61d01c12a28e03ccf4df0e3105d77d98f6",
+    "D:\\Multi-agent\\repos\\Multi_Agent\\dept\\skills\\laziness-refactor\\SKILL.md": "4f02cf0078e0cce08b94028f1b24597a31f556227ed0c0c50dcf73d3d9a50888",
+    "D:\\Multi-agent\\repos\\Multi_Agent\\dept\\skills\\obsidian-vault-lookup\\SKILL.md": "1b13b7048591dc393e3cdc1276c302a685e1129aa216d2a4e7c6b2f68c3e6009",
+    "D:\\Multi-agent\\repos\\Multi_Agent\\dept\\skills\\project-intake\\SKILL.md": "102913faf6af755ba1f2ee1fc3e4b9fa71487c9e9c70c420fde47f74411535bd"
+  },
+  "preserved_user_files": []
+}

@@ -1,0 +1,6 @@
+{
+  "schema": "riglock-ratchet-v1",
+  "import_cycles": 0,
+  "public_api": [],
+  "max_cyclomatic_complexity": 0
+}

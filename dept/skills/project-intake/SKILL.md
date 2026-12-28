@@ -1,0 +1,19 @@
+---
+name: project-intake
+description: Align ambiguous ideas, lock red acceptance commands, and scaffold the 4-field closed-loop contract before implementation.
+---
+
+# Project Intake & Closed-Loop Contract
+
+## Steps
+1. **Silent Lookup**: Read `D:/Multi-agent/repos/Multi_Agent/dept/PROJECTS.md`, `MEMORY.md`, and relevant `VAULTS.md` entries first.
+2. **Pre-Start Playback**: Restate goal, core logic, causal chain, and boundaries in zh-CN and wait for confirmation.
+3. **One Question Batch**: Ask missing scope, constraint, deadline, and mode (`DOER` default vs `COACH`) questions in one message with recommended defaults.
+4. **Red Acceptance Commands**: Write one failing acceptance command per behavioral feature before any implementation. Every acceptance test file uses the fixed 3-case naming `test_<name>_happy`, `test_<name>_edge`, `test_<name>_error`, and the command must run RED (non-zero) against the locked stubs.
+5. **Four Root Contract Fields** (`.project/FEATURE_MAP.json`):
+   - `goal` — one-sentence outcome.
+   - `non_goals` — explicit exclusions.
+   - `io_contract` — inputs and outputs.
+   - `skeleton_defaults` — stub sources plus `skeleton_defaults_hash` (enforced at `riglock confirm`).
+   Enforceable rules go into `invariants` or acceptance commands; anything unenforceable stays in `unmeasured`. No free-form pitfall fields.
+6. **Render, Confirm, Sign Off**: run `riglock render` then `riglock confirm`, and present the rendered 3-column confirmation view (`proven_behaviors`, `automatic_defaults`, `questions_closed_after_confirmation`) in <= 10 lines with the file paths before execution.

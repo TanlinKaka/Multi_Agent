@@ -1,0 +1,19 @@
+---
+name: obsidian-vault-lookup
+description: Read or cite notes from vaults in `VAULTS.md` without modifying primary source or personal note directories.
+---
+
+# Obsidian Vault Lookup
+
+## Steps
+1. Read `D:/Multi-agent/repos/Multi_Agent/dept/VAULTS.md` to locate the vault path.
+2. Read the vault's root `AGENTS.md` (if present) first.
+3. Follow the 3-layer authority order:
+   - `00-Source/` (primary source, read-only)
+   - `10-Wiki/` (verified concept notes)
+   - `20-Notes/` (personal notes; read only if relevant, never modify)
+4. Cite exact file path and heading/page marker; state explicitly if absent from vault.
+
+## Gotchas
+- Never paste whole vault files into worker prompts; extract only relevant sections or pass paths.
+- Label external model knowledge explicitly; never mix silently with vault facts.

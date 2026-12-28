@@ -1,0 +1,115 @@
+{
+  "version": "0.4.0",
+  "ped_version": "6.0",
+  "schema": "riglock-manifest-v1",
+  "host": "orca",
+  "bot_name": "RigLock Coordinator",
+  "bot_slug": "riglock-coordinator",
+  "bot_dir": "D:/Multi-agent/repos/Multi_Agent",
+  "dept_dir": "D:/Multi-agent/repos/Multi_Agent/dept",
+  "language_mandate": {
+    "internal": "English",
+    "user_facing": "zh-CN"
+  },
+  "solver_mode": "dual-vendor",
+  "cost_profile": "balanced",
+  "model_tiers": {
+    "TIER_ORCHESTRATE": {
+      "agent": "claude",
+      "model": "claude-sonnet-5.5",
+      "effort": "medium",
+      "provider": "anthropic",
+      "role": "Check ownership once per wave. Dispatch disjoint ready scopes and deliver verified results.",
+      "enabled": true,
+      "alternatives": [
+        "claude-opus-5.5",
+        "claude-haiku-5.5"
+      ]
+    },
+    "TIER_RECON": {
+      "agent": "gemini",
+      "model": "gemini-4-flash",
+      "effort": "high",
+      "provider": "gemini",
+      "role": "Resolve unmapped questions with paths, line ranges, tests and remaining gaps.",
+      "enabled": true,
+      "alternatives": [
+        "gemini-4-neon",
+        "gemini-helium",
+        "gemini-4-hydrogen"
+      ]
+    },
+    "TIER_BUILD_LIGHT": {
+      "agent": "gemini",
+      "model": "gemini-4-flash",
+      "effort": "high",
+      "provider": "gemini",
+      "role": "Own bounded docs, config or formatting edits through validation and one repair.",
+      "enabled": true,
+      "alternatives": [
+        "gemini-4-neon",
+        "gemini-helium",
+        "gemini-4-hydrogen"
+      ]
+    },
+    "TIER_BUILD": {
+      "agent": "claude",
+      "model": "claude-sonnet-5.5",
+      "effort": "medium",
+      "provider": "anthropic",
+      "role": "Read mapped ranges, callers and tests. Own one change through validation and one repair.",
+      "enabled": true,
+      "alternatives": [
+        "claude-opus-5.5",
+        "claude-haiku-5.5"
+      ]
+    },
+    "TIER_CORE": {
+      "agent": "claude",
+      "model": "claude-opus-5.5",
+      "effort": "high",
+      "provider": "anthropic",
+      "role": "Implement shared schemas, APIs and complex core changes serially. Verify affected callers.",
+      "enabled": true,
+      "alternatives": [
+        "claude-sonnet-5.5",
+        "claude-haiku-5.5"
+      ]
+    },
+    "TIER_VERIFY": {
+      "agent": "gemini",
+      "model": "gemini-4-hydrogen",
+      "effort": "medium",
+      "provider": "gemini",
+      "role": "Start from AUDIT_INDEX.md when present. Independently validate the pinned diff and evidence.",
+      "enabled": true,
+      "alternatives": [
+        "gemini-4-neon",
+        "gemini-helium",
+        "gemini-4-flash"
+      ]
+    },
+    "TIER_AUDIT": {
+      "agent": "gemini",
+      "model": "gemini-4-neon",
+      "effort": "high",
+      "provider": "gemini",
+      "role": "Lock high-risk red tests. Investigate failed claims and rescue Strike-2. Require fresh review.",
+      "enabled": true,
+      "alternatives": [
+        "gemini-helium",
+        "gemini-4-hydrogen",
+        "gemini-4-flash"
+      ]
+    },
+    "TIER_RESEARCH_EXTERNAL": {
+      "agent": null,
+      "model": null,
+      "effort": null,
+      "provider": null,
+      "role": "Batch unresolved external questions. Reuse current primary sources in this task and cite gaps.",
+      "enabled": false,
+      "alternatives": []
+    }
+  }
+}

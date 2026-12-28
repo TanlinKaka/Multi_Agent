@@ -1,0 +1,27 @@
+---
+name: deep-trace
+description: Trace cross-module call chains, shared state, and side effects before editing core/high-risk code.
+---
+
+# Deep Trace
+
+Mount before editing `TIER_CORE` or `high` risk-tier modules spanning multiple files.
+
+## 1. 0-Token Slice & Reverse Callers
+```sh
+python "C:/Users/Administrator/.workbuddy/binaries/node/versions/22.23.4-6/node_modules/@wilson1030/riglock/riglock/harnesses/context_slice.py" --repo "<repo>" --feature "<id>" --max-lines 200
+```
+Record every external caller under `## Reverse Callers (0-Token AST Scan)`.
+
+## 2. Targeted Call-Chain Walk
+1. Read only relevant symbol ranges (never whole unrelated files):
+   - Entrypoint -> internal helpers -> state/DB/IO sinks.
+   - External callers -> argument construction and return/exception handling.
+2. Note shared locks, global mutations, transaction boundaries, and schema assumptions.
+
+## 3. Output Before Editing
+Record in working notes or `02_PROGRESS.md`:
+- **Call Graph**: `caller -> entrypoint -> sink` (file:line).
+- **State & Locks**: shared tables, files, or locks.
+- **Invariants**: contracts callers depend on.
+- **Blast Radius**: files outside `owned_files` affected by signature changes.

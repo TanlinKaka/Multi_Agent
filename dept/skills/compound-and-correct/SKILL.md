@@ -1,0 +1,22 @@
+---
+name: compound-and-correct
+description: >-
+  Harden repeated mistakes, corrections, and closeout lessons into harnesses,
+  skills, or MEMORY.md, then prune superseded memory.
+---
+
+# Compound & Hardening
+
+## Hardening Priority (Strict Order)
+1. **0-Token Script (`C:/Users/Administrator/.workbuddy/binaries/node/versions/22.23.4-6/node_modules/@wilson1030/riglock/riglock/harnesses`)**: If catchable by lint, typecheck, regex, schema, or unit test, add a deterministic check emitting an actionable `stderr` fix hint.
+2. **Hard Validation Rule**: Add a concise item to verification rubrics.
+3. **Skill Update**: Add 1-3 lines under `Gotchas` in the relevant `SKILL.md` (`<= 150` lines).
+4. **`MEMORY.md` (Last Resort)**: Record only durable preferences or non-automatable constraints (`<= 150` lines).
+
+## Mandatory Pruning
+- Once a rule is automated in scripts/CI, delete its prose copy from `MEMORY.md`.
+- On closeout: update `.project/02_PROGRESS.md` with final status + hardened items; set project status in `D:/Multi-agent/repos/Multi_Agent/dept/PROJECTS.md` to `Delivered` or `Archived`.
+
+## Gotchas
+- Never promote a single accidental error to a global rule unless high-severity or repeated.
+- Record only `Root Cause -> Hardened Guardrail -> File Path`.

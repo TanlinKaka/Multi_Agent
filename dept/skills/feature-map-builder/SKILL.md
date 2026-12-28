@@ -1,0 +1,34 @@
+---
+name: feature-map-builder
+description: Build, update, and validate `.project/FEATURE_MAP.json` (v1) for 0-token context slicing and parallel wave planning.
+---
+
+# Feature Map Builder
+
+Mount when initializing or updating `.project/FEATURE_MAP.json`.
+
+## 1. Schema (`version: 1`)
+Root fields: `goal`, `non_goals`, `io_contract`, `unmeasured`, `skeleton_defaults`, `skeleton_defaults_hash`, `features`.
+
+Each key under `"features"` is a `feature_id` object with:
+- `summary` (str, required): 1-line feature/module purpose.
+- `risk_tier` (`"fast" | "standard" | "high"`, required): blast-radius tier.
+- `behavioral` (bool): marks the feature as behavior-proven (requires the 3-case acceptance tests).
+- `owned_files` (list[str], required): exclusive POSIX relative paths.
+- `prerequisites` (list[str], required): feature IDs that must be proven first.
+- `public_interfaces` (list[str]): locked typed signatures (`def name(...) -> type`).
+- `fast_test_cmd` (str or argv list): the red acceptance command.
+- `acceptance_tests` (list[str]): acceptance test files (fixed 3-case naming `happy`/`edge`/`error`).
+- `invariants` (list[str]): persistent boundary contracts.
+- `entrypoints` (list[`"path:symbol"`]): primary AST slice targets.
+- `shared_locks` (list[str]): shared DBs, ports, or global state.
+
+Do not add free-form pitfall fields: enforceable rules go into `invariants` or the acceptance commands, and everything else stays in `unmeasured`. `riglock confirm` rejects a map that carries any field outside this schema.
+
+## 2. Build & Validate
+1. Partition modules into non-overlapping features using relative POSIX paths (`/`); overlapping `owned_files` require a `prerequisites` ordering.
+2. Validate with the 0-token drift check (`{"status":"pass","violations":[]}`, exit `0`) and test slicing:
+   ```sh
+   python "C:/Users/Administrator/.workbuddy/binaries/node/versions/22.23.4-6/node_modules/@wilson1030/riglock/riglock/harnesses/context_slice.py" --repo "<repo>" --validate-map
+   python "C:/Users/Administrator/.workbuddy/binaries/node/versions/22.23.4-6/node_modules/@wilson1030/riglock/riglock/harnesses/context_slice.py" --repo "<repo>" --feature "<id>" --max-lines 200
+   ```
