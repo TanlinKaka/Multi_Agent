@@ -2,7 +2,7 @@
 
 ## 已证明
 
-- (no behavior_proven proof envelope yet)
+- `parallel-waves-v2`: bcd688a8d395..90160ee6c309 — behavior_proven
 - `context-governance`: not proven (acceptance status: red (stub baseline))
 - `guardrail-ci`: not proven (acceptance status: red (stub baseline))
 - `orca-host-contract`: not proven (acceptance status: red (stub baseline))

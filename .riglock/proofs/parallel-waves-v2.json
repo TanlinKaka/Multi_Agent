@@ -1,0 +1,29 @@
+{
+  "schema": "riglock-proof-v1",
+  "base_sha": "bcd688a8d395f20b39008efddcd87e1543bcdc99",
+  "head_sha": "90160ee6c30903ef098e0069ee4eb370096cf6c6",
+  "tree_sha": "8de83764b152d9f165c80f8203dc7f2d222970df",
+  "task_id": "parallel-waves-v2",
+  "risk": "standard",
+  "author_dispatch_id": "wb-author-4",
+  "verifier_dispatch_id": "wb-verifier-1",
+  "verifier_provider": "gemini",
+  "author_provider": "anthropic",
+  "assertion_preserved": true,
+  "spec_tests_intact": true,
+  "red_to_green": {
+    "verified": true,
+    "base_exit_code": 1,
+    "head_exit_code": 0,
+    "failure_fingerprint": "0349e8b1b010adaf12f69316e9eb7a30731ccb0d7b50e08c52489cef9f9d864c",
+    "test_cmd": "{PYTHON} -B -m unittest discover -s tests",
+    "reason": "Red->Green differential proof verified."
+  },
+  "mutation": "PASS",
+  "invariants_passed": true,
+  "ratchet_passed": true,
+  "oracle_direct": false,
+  "proof_classification": "behavior_proven",
+  "hmac_sha256": "d7515d7b14d40804dc65b520a5a71a280e671e836d708058d3ea702cdc55fccd",
+  "proof_sha256": "3b7aeb40d91d483e801c618f9bf741abbe79ee3bdeaafa009083b9b605f8d956"
+}
