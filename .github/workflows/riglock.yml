@@ -1,0 +1,23 @@
+name: riglock
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  guardrails:
+    name: riglock zero-token guardrails
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Run RigLock (mode: check)
+        uses: Wilson1030/RigLock@v0.4
+        with:
+          mode: check
