@@ -35,6 +35,10 @@ class TestPlanParallelWaves(unittest.TestCase):
         with self.assertRaises(ValueError):
             plan_parallel_waves({"t1": []})
         with self.assertRaises(ValueError):
+            plan_parallel_waves({"t1": "src/a.py"})
+        with self.assertRaises(ValueError):
+            plan_parallel_waves({"t1": 123})
+        with self.assertRaises(ValueError):
             plan_parallel_waves({"t1": [123]})
 
 
