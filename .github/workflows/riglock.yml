@@ -21,3 +21,17 @@ jobs:
         uses: Wilson1030/RigLock@v0.4
         with:
           mode: check
+
+  proof:
+    name: "riglock ci-verify (proof envelope)"
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: "Run RigLock (mode: ci-verify)"
+        uses: Wilson1030/RigLock@v0.4
+        with:
+          mode: ci-verify
