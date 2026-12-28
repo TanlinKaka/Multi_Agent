@@ -1,0 +1,29 @@
+{
+  "schema": "riglock-proof-v1",
+  "base_sha": "722e0686cf073eee2617fa51f9c10c0aaf0dff8a",
+  "head_sha": "bbc389d3609e543fbb4ac2a36d825ade63a2560f",
+  "tree_sha": "d5c0b990b53d146c8cdc25a6e27a333584cbacb2",
+  "task_id": "w4-pilot",
+  "risk": "standard",
+  "author_dispatch_id": "disp_a164dca1",
+  "verifier_dispatch_id": "wb-verifier-w4",
+  "verifier_provider": "gemini",
+  "author_provider": "anthropic",
+  "assertion_preserved": true,
+  "spec_tests_intact": true,
+  "red_to_green": {
+    "verified": false,
+    "base_exit_code": 0,
+    "head_exit_code": 0,
+    "failure_fingerprint": "",
+    "test_cmd": "{PYTHON} -B -m unittest discover -s tests",
+    "reason": "Test command already passed on base_sha (no red failure reproduced)."
+  },
+  "mutation": "SKIP",
+  "invariants_passed": true,
+  "ratchet_passed": true,
+  "oracle_direct": false,
+  "proof_classification": "unmeasured",
+  "hmac_sha256": "eb9ee8bd435a0ce5d0f16ceeeb048fcc6b8dc1cbe08d1850c8d6d65089c1477c",
+  "proof_sha256": "847b43a8b920d6d464d081cef42fa46bff747ac7fc285f0340ee4ad54166ad09"
+}

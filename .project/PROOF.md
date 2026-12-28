@@ -12,7 +12,7 @@
 
 ## 未完成
 
-- (no unfinished proof envelopes)
+- `w4-pilot`: unmeasured (722e0686cf07..bbc389d3609e)
 
 ## 未测量
 
