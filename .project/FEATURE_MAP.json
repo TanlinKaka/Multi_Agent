@@ -1,5 +1,68 @@
 {
   "version": 1,
-  "generated_by": "riglock bootstrap",
-  "features": {}
+  "goal": "Governance-only baseline for the Multi_Agent workspace: Orca host contract, RigLock skills, zero-token CI guardrail and context baseline.",
+  "non_goals": [
+    "Full 8-tier model routing",
+    "Automatic merge",
+    "Container sandboxing"
+  ],
+  "io_contract": {},
+  "unmeasured": [],
+  "skeleton_defaults": {},
+  "skeleton_defaults_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+  "features": {
+    "orca-host-contract": {
+      "summary": "Orca host entry contract: SOUL.md plus charter, manifest and install-state rendered by riglock init.",
+      "risk_tier": "high",
+      "behavioral": false,
+      "owned_files": [
+        "SOUL.md",
+        "dept/CHARTER.md",
+        "dept/manifest.json",
+        "dept/install-state.json"
+      ],
+      "prerequisites": []
+    },
+    "skills-library": {
+      "summary": "On-demand RigLock skill definitions mounted under dept/skills (zero resident tokens).",
+      "risk_tier": "standard",
+      "behavioral": false,
+      "owned_files": [
+        "dept/skills/compound-and-correct/SKILL.md",
+        "dept/skills/context-ablation-audit/SKILL.md",
+        "dept/skills/deep-trace/SKILL.md",
+        "dept/skills/extreme-optimization/SKILL.md",
+        "dept/skills/feature-map-builder/SKILL.md",
+        "dept/skills/interrogate/SKILL.md",
+        "dept/skills/laziness-refactor/SKILL.md",
+        "dept/skills/obsidian-vault-lookup/SKILL.md",
+        "dept/skills/project-intake/SKILL.md"
+      ],
+      "prerequisites": []
+    },
+    "guardrail-ci": {
+      "summary": "Zero-token RigLock guardrail workflow and ratchet baseline run on push and pull requests.",
+      "risk_tier": "high",
+      "behavioral": false,
+      "owned_files": [
+        ".github/workflows/riglock.yml",
+        ".riglock/baseline.json"
+      ],
+      "prerequisites": [
+        "orca-host-contract"
+      ]
+    },
+    "context-governance": {
+      "summary": "Feature map and context-size baseline that bound prompt growth for future worker tasks.",
+      "risk_tier": "standard",
+      "behavioral": false,
+      "owned_files": [
+        ".project/FEATURE_MAP.json",
+        ".riglock/context-baseline.json"
+      ],
+      "prerequisites": [
+        "orca-host-contract"
+      ]
+    }
+  }
 }
