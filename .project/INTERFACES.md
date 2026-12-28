@@ -2,4 +2,9 @@
 
 Signatures only (locked by the confirmation snapshot).
 
-- (no public interfaces declared)
+## `src/python_lib/waves.py`
+
+```text
+def plan_parallel_waves(tasks: Mapping[str, Sequence[str]]) -> list[list[str]]
+```
+

@@ -6,12 +6,13 @@
     "Automatic merge",
     "Container sandboxing"
   ],
-  "io_contract": "python_lib is an importable, stdlib-only package; its public surface is __all__ and is currently empty.",
+  "io_contract": "python_lib is an importable, stdlib-only package; public callables are locked per feature via public_interfaces (plan_parallel_waves in python_lib.waves) and __all__ stays empty at the package root.",
   "unmeasured": [],
   "skeleton_defaults": {
-    "src/python_lib/__init__.py": "\"\"\"python-lib skeleton package: add feature modules under this package.\"\"\"\n\n__all__: list[str] = []\n"
+    "src/python_lib/__init__.py": "\"\"\"python-lib skeleton package: add feature modules under this package.\"\"\"\n\n__all__: list[str] = []\n",
+    "src/python_lib/waves.py": "\"\"\"Conflict-aware parallel wave planner for multi-agent task dispatch.\"\"\"\n\nfrom __future__ import annotations\n\nfrom collections.abc import Mapping, Sequence\n\n\ndef plan_parallel_waves(tasks: Mapping[str, Sequence[str]]) -> list[list[str]]:\n    \"\"\"Group tasks into conflict-free parallel waves.\n\n    Two tasks conflict when their normalized file paths intersect. Tasks are\n    placed in ascending task-id order into the first wave without conflicts,\n    otherwise a new wave is appended. Paths are normalized by replacing\n    backslashes with slashes and stripping surrounding whitespace plus any\n    leading \"./\". Returns a list of waves, each listing task ids in ascending\n    order. Raises ValueError for empty task ids, empty file lists, or\n    empty/non-string file entries.\n    \"\"\"\n    raise NotImplementedError(\"plan_parallel_waves\")\n"
   },
-  "skeleton_defaults_hash": "ec3d1a9834d89e45787e657e2be9228e79099b171c529ce9eee4e69c0506a5cc",
+  "skeleton_defaults_hash": "09eb6ab780904567234d09b90636f6bbfe44da39a57652dc477573fc8cf9b070",
   "features": {
     "python-lib-core": {
       "summary": "Imports-only python-lib package skeleton with its smoke test, pyproject config and README.",
@@ -25,7 +26,7 @@
       ],
       "prerequisites": [],
       "public_interfaces": [],
-      "fast_test_cmd": "python tests/test_smoke.py",
+      "fast_test_cmd": "{PYTHON} tests/test_smoke.py",
       "acceptance_tests": [
         "tests/test_smoke.py"
       ]
@@ -91,6 +92,25 @@
         "orca-host-contract"
       ],
       "public_interfaces": []
+    },
+    "parallel-waves": {
+      "summary": "Conflict-aware parallel wave planner: groups tasks into sequential waves so no wave shares a file path.",
+      "risk_tier": "standard",
+      "behavioral": true,
+      "owned_files": [
+        "src/python_lib/waves.py",
+        "tests/test_waves.py"
+      ],
+      "prerequisites": [
+        "python-lib-core"
+      ],
+      "public_interfaces": [
+        "src/python_lib/waves.py:def plan_parallel_waves(tasks: Mapping[str, Sequence[str]]) -> list[list[str]]"
+      ],
+      "fast_test_cmd": "{PYTHON} tests/test_waves.py",
+      "acceptance_tests": [
+        "tests/test_waves.py"
+      ]
     }
   }
 }

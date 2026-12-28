@@ -6,6 +6,7 @@
 - `context-governance`: not proven (acceptance status: red (stub baseline))
 - `guardrail-ci`: not proven (acceptance status: red (stub baseline))
 - `orca-host-contract`: not proven (acceptance status: red (stub baseline))
+- `parallel-waves`: not proven (acceptance status: red (stub baseline))
 - `python-lib-core`: not proven (acceptance status: red (stub baseline))
 - `skills-library`: not proven (acceptance status: red (stub baseline))
 
