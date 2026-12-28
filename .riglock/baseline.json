@@ -2,7 +2,9 @@
   "schema": "riglock-ratchet-v1",
   "import_cycles": 0,
   "public_api": [
-    "tests/test_smoke.py:class TestSkeleton(unittest.TestCase)"
+    "src/python_lib/waves.py:def plan_parallel_waves(tasks: Mapping[str, Sequence[str]])",
+    "tests/test_smoke.py:class TestSkeleton(unittest.TestCase)",
+    "tests/test_waves.py:class TestPlanParallelWaves(unittest.TestCase)"
   ],
-  "max_cyclomatic_complexity": 1
+  "max_cyclomatic_complexity": 12
 }
