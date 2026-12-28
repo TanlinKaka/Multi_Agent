@@ -11,6 +11,19 @@ Standard-library-only Python library layout created by `riglock skeleton init`.
 - `.riglock/architecture_boundaries.json` — layer boundary rules enforced by `git_gate` and `ci-verify`.
 - `.riglock/baseline.json` — import/API/cyclomatic ratchet baseline (`riglock ratchet check`).
 
+## Quick start
+
+`python_lib` is stdlib-only and importable straight from `src/` with no installation step.
+The package root intentionally exports no callables (`__all__` stays empty); public interfaces
+are locked per feature in `.project/FEATURE_MAP.json` (currently
+`python_lib.waves.plan_parallel_waves`).
+
+Run the package smoke test — the locked acceptance command for the `python-lib-core` feature:
+
+```sh
+python tests/test_smoke.py
+```
+
 ## Merge gates
 
 `main` requires both jobs from `.github/workflows/riglock.yml` to pass on pull requests:
