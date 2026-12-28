@@ -1,0 +1,5 @@
+# Local-only workspace memory and runtime state
+.workbuddy/
+.riglock/state.db*
+.riglock/worktrees/
+.project/SNAPSHOT.json

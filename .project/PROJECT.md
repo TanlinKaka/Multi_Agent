@@ -17,7 +17,7 @@ python_lib is an importable, stdlib-only package; public callables are locked pe
 ## 验收跑法
 
 - `context-governance`: `(未声明 fast_test_cmd)` — Feature map and context-size baseline that bound prompt growth for future worker tasks.
-- `guardrail-ci`: `(未声明 fast_test_cmd)` — Zero-token guardrail workflow, risk policy, architecture boundaries, ratchet baseline and invariants.
+- `guardrail-ci`: `(未声明 fast_test_cmd)` — Zero-token guardrail workflow, risk policy, verification commands, gitignore hygiene, architecture boundaries, ratchet baseline and invariants.
 - `orca-host-contract`: `(未声明 fast_test_cmd)` — Orca host entry contract: SOUL.md plus charter, manifest and install-state rendered by riglock init.
 - `parallel-waves`: `{PYTHON} tests/test_waves.py` — Conflict-aware parallel wave planner: groups tasks into sequential waves so no wave shares a file path.
 - `python-lib-core`: `{PYTHON} tests/test_smoke.py` — Imports-only python-lib package skeleton with its smoke test, pyproject config and README.

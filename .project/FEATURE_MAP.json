@@ -63,12 +63,14 @@
       "public_interfaces": []
     },
     "guardrail-ci": {
-      "summary": "Zero-token guardrail workflow, risk policy, architecture boundaries, ratchet baseline and invariants.",
+      "summary": "Zero-token guardrail workflow, risk policy, verification commands, gitignore hygiene, architecture boundaries, ratchet baseline and invariants.",
       "risk_tier": "high",
       "behavioral": false,
       "owned_files": [
         ".github/workflows/riglock.yml",
         ".project/RISK_POLICY.json",
+        ".project/VERIFY_COMMANDS.json",
+        ".gitignore",
         ".riglock/architecture_boundaries.json",
         ".riglock/baseline.json",
         ".riglock/invariants/no-bare-except.json",
