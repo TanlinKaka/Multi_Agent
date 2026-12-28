@@ -1,16 +1,35 @@
 {
   "version": 1,
-  "goal": "Governance-only baseline for the Multi_Agent workspace: Orca host contract, RigLock skills, zero-token CI guardrail and context baseline.",
+  "goal": "Minimal python-lib skeleton for the Multi_Agent workspace plus its Orca host contract, RigLock skills, guardrail CI and context governance.",
   "non_goals": [
     "Full 8-tier model routing",
     "Automatic merge",
     "Container sandboxing"
   ],
-  "io_contract": {},
+  "io_contract": "python_lib is an importable, stdlib-only package; its public surface is __all__ and is currently empty.",
   "unmeasured": [],
-  "skeleton_defaults": {},
-  "skeleton_defaults_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+  "skeleton_defaults": {
+    "src/python_lib/__init__.py": "\"\"\"python-lib skeleton package: add feature modules under this package.\"\"\"\n\n__all__: list[str] = []\n"
+  },
+  "skeleton_defaults_hash": "ec3d1a9834d89e45787e657e2be9228e79099b171c529ce9eee4e69c0506a5cc",
   "features": {
+    "python-lib-core": {
+      "summary": "Imports-only python-lib package skeleton with its smoke test, pyproject config and README.",
+      "risk_tier": "standard",
+      "behavioral": false,
+      "owned_files": [
+        "src/python_lib/__init__.py",
+        "tests/test_smoke.py",
+        "pyproject.toml",
+        "README.md"
+      ],
+      "prerequisites": [],
+      "public_interfaces": [],
+      "fast_test_cmd": "python tests/test_smoke.py",
+      "acceptance_tests": [
+        "tests/test_smoke.py"
+      ]
+    },
     "orca-host-contract": {
       "summary": "Orca host entry contract: SOUL.md plus charter, manifest and install-state rendered by riglock init.",
       "risk_tier": "high",
@@ -21,7 +40,8 @@
         "dept/manifest.json",
         "dept/install-state.json"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "public_interfaces": []
     },
     "skills-library": {
       "summary": "On-demand RigLock skill definitions mounted under dept/skills (zero resident tokens).",
@@ -38,19 +58,26 @@
         "dept/skills/obsidian-vault-lookup/SKILL.md",
         "dept/skills/project-intake/SKILL.md"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "public_interfaces": []
     },
     "guardrail-ci": {
-      "summary": "Zero-token RigLock guardrail workflow and ratchet baseline run on push and pull requests.",
+      "summary": "Zero-token guardrail workflow, risk policy, architecture boundaries, ratchet baseline and invariants.",
       "risk_tier": "high",
       "behavioral": false,
       "owned_files": [
         ".github/workflows/riglock.yml",
-        ".riglock/baseline.json"
+        ".project/RISK_POLICY.json",
+        ".riglock/architecture_boundaries.json",
+        ".riglock/baseline.json",
+        ".riglock/invariants/no-bare-except.json",
+        ".riglock/invariants/no-eval.json",
+        ".riglock/invariants/no-print-in-lib.json"
       ],
       "prerequisites": [
         "orca-host-contract"
-      ]
+      ],
+      "public_interfaces": []
     },
     "context-governance": {
       "summary": "Feature map and context-size baseline that bound prompt growth for future worker tasks.",
@@ -62,7 +89,8 @@
       ],
       "prerequisites": [
         "orca-host-contract"
-      ]
+      ],
+      "public_interfaces": []
     }
   }
 }
